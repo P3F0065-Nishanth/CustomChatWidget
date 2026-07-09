@@ -1,20 +1,24 @@
-<script type="text/javascript">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Connect Chat Widget</title>
+</head>
+<body>
+  <script type="text/javascript">
     (function(w, d, x, id){
-        s=d.createElement('script');
-        s.src='https://db08fjupg2abb.cloudfront.net/amazon-connect-chat-interface-client.js';
-        s.async=1;
-        s.id=id;
-        d.getElementsByTagName('head')[0].appendChild(s);
-        w[x] =  w[x] || function() { (w[x].ac = w[x].ac || []).push(arguments) };
-    })(window, document, 'amazon_connect', '44d22e3a-1f9b-428d-ae76-115885672a11');
-    amazon_connect('styles', { iconType: 'CHAT_VOICE', openChat: { color: '#ffffff', backgroundColor: '#123456' }, closeChat: { color: '#ffffff', backgroundColor: '#123456'} });
-    amazon_connect('snippetId', 'QVFJREFIZ2JTNzdvNlZBdTFZSVJkT0xad3RDb08wM2NZamVYWno2UE4rbHpYL2JuRlFFd0U4c0FJNjVUNEpXZ1dxZWJjOS9DQUFBQWJqQnNCZ2txaGtpRzl3MEJCd2FnWHpCZEFnRUFNRmdHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNS3cyRjBIRUpHcnZTejA3ZUFnRVFnQ3VBczBTNytqbGZ0TTR2SHJlVEZtVGtBVUhGc3NwZ0gyTXQvREQ4dkNZY1pHd1E4dWxPVzhrMVVQRDY6OncxNXpCSWlIVlQ5b1g2RXZ5aDljUWQ5NjFQL0w1UVh6K3FyVmxUS1d1VkpGTnpic3czZEhEVFU4eVpMVW1BY3VVSysvVTVNTThKdENqdXpHWFd2QU8vQ29PSkxzQVJNdm1mUmJMbUM4ejZubTNMSUUvZTkvZFp0NFMwam05aDZyRmZtR21MK1cveTBOQ0VmbHRoUzVSaVVxeW1kUEp2ND0=');
+      s=d.createElement('script');
+      s.src='https://okta-testing.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js';
+      s.async=1;
+      s.id=id;
+      d.getElementsByTagName('head')[0].appendChild(s);
+      w[x] =  w[x] || function() { (w[x].ac = w[x].ac || []).push(arguments) };
+    })(window, document, 'amazon_connect', 'effebe45-e0bb-49f5-a662-ab0b0df9c0fd');
+    amazon_connect('styles', { iconType: 'CHAT', openChat: { color: '#ffffff', backgroundColor: '#123456' }, closeChat: { color: '#ffffff', backgroundColor: '#123456'} });
+    amazon_connect('snippetId', 'QVFJREFIaThPZ042Z2Vwd1EzbWNOOW9zZVBpdlltbFlYREFwbEVldGoySmJEcktXREFFdnZHUXRsWk1WSUdRMHNhenVjYkNkQUFBQWJqQnNCZ2txaGtpRzl3MEJCd2FnWHpCZEFnRUFNRmdHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNb2tOeEhJYVFySFVUcEdhckFnRVFnQ3ZCNHV2UVY0V3pEVmo1Vk5sVzlqOW42RHJpQkluZytpazlEL21vcENNMi9hbUoyRlhvbnVCd2pGYVk6OktwdEJ3cFJmK1RVUWMrU3REREpsaVhoamtjbmpQYVByWEE0cVB5K3g0M3J3cG8ybTZ3eXNmdmE4TGNvNzN6dGJxb3g0R2NIZ2Q3eXZleEE3akdIMm8wb2pVVi90VktzSW15MXo5QTd5bjFZZmJkM0NqVnZYSVR1a3ZlaTRyVmh3QjhGM3E1Lys4OW53ODkzbmtiTUdUUThibmxDSVFodz0=');
     amazon_connect('supportedMessagingContentTypes', [ 'text/plain', 'text/markdown', 'application/vnd.amazonaws.connect.message.interactive', 'application/vnd.amazonaws.connect.message.interactive.response' ]);
-    amazon_connect('customerChatInterfaceUrl', './amazon-connect-chat-interface.js')
-    amazon_connect('customizationObject', {
-        composer: {
-            disableEmojiPicker: true,
-            disableCustomerAttachment: true,
-        },
-    });
-</script>
+  </script>
+
+</body>
+</html>
