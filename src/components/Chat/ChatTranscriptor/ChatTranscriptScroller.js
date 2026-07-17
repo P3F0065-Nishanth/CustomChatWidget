@@ -15,7 +15,25 @@ import {
 } from "./ChatMessages/ChatMessage";
 
 const ScrollContainer = styled.div`
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  box-sizing: border-box;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(247, 5, 5, 0.15);
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(247, 5, 5, 0.3);
+  }
 `;
 
 const SCROLL_BOTTOM_MARGIN = 20;

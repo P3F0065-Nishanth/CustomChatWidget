@@ -22,8 +22,15 @@ const TranscriptBody = styled.div`
   margin: 0 auto;
 `;
 
+const SystemEventBox = styled.div`
+  width: 100%;
+  text-align: center;
+  padding: 4px 12px;
+  box-sizing: border-box;
+`;
+
 const TranscriptWrapper = styled(ChatTranscriptScroller)`
-  background: var(--ac-widget-transcript-backgroundcolor, ${props => props.theme.chatTranscriptor.background || props.theme.palette.white});
+  background: var(--ac-widget-transcript-backgroundcolor, #FFFFFF);
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
   flex: 12 1 auto;
@@ -126,6 +133,14 @@ export default class ChatTranscriptor extends PureComponent {
         messageDetails: itemDetails,
         ...additionalProps
       });
+    }
+
+    if (modelUtils.isRecognizedEvent(itemDetails.content.type)) {
+      return (
+        <SystemEventBox key={key}>
+          {config.isHTML ? renderHTML(content) : content}
+        </SystemEventBox>
+      );
     }
 
     return (

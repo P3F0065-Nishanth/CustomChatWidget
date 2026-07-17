@@ -24,6 +24,7 @@ import { shouldDisplayMessageForType } from "../../../../utils/helper";
 import { modelUtils } from "../../datamodel/Utils";
 import { RichMessageRenderer } from "../../RichMessageComponents";
 import { formatCarouselInteractiveSelection, isCarouselSelectionMessage } from "./InteractiveMessages/Carousel";
+import fortinetLogo from "../../../../assets/images/fortinet-chatbubble-logo.png";
 
 export const MessageBox = styled.div`
   padding: ${({ theme }) => theme.globals.basePadding} ${({ theme }) => theme.spacing.base};
@@ -44,6 +45,23 @@ Header.Sender = styled.div`
 `;
 Header.Status = styled.div`
   float: right;
+`;
+const AvatarWrapper = styled.div`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: transparent;
+  flex-shrink: 0;
+  overflow: hidden;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 const Footer = styled.div`
   overflow: auto;
@@ -80,31 +98,18 @@ const Body = styled.div`
 
   padding: ${(props) => (props.removePadding ? 0 : props.theme.spacing.base)};
   margin-top: ${(props) => props.theme.spacing.mini};
-  border-radius: 5px;
+  border-radius: ${(props) =>
+    props.direction === Direction.Outgoing
+      ? "18px 18px 4px 18px"
+      : "18px 18px 18px 4px"};
+  box-shadow: ${(props) =>
+    props.direction === Direction.Outgoing
+      ? "0 2px 8px rgba(0, 0, 0, 0.04)"
+      : "0 2px 8px rgba(247, 5, 5, 0.04)"};
+  transition: all 0.2s ease;
   position: relative;
   &:after {
-    display: ${(props) => (props.hideDirectionArrow ? "none" : "block")};
-    ${(props) =>
-      props.direction === Direction.Outgoing
-        ? `
-      content: " ";
-      position: absolute;
-      right: -6px;
-      bottom: 4px;
-      border-radius: 2px;
-      border-left: 12px solid transparent;
-      border-right: 10px solid transparent;
-      border-bottom: 9px solid var(--ac-widget-transcript-customer-bubble-color, var(--outgoingMsgBg-background-color));
-    `
-        : `
-      content: " ";
-      position: absolute;
-      left: -6px;
-      bottom: 4px;
-      border-radius: 2px;
-      border-left: 10px solid transparent;
-      border-right: 12px solid transparent;
-      border-bottom: 9px solid var(--ac-widget-transcript-agent-bubble-color, var(--incomingMsgBg-background-color));`}
+    display: ${(props) => (props.hideDirectionArrow ? "none" : "none")};
   }
 `;
 const ErrorText = styled.div`
@@ -193,6 +198,19 @@ export class ParticipantMessage extends PureComponent {
     if(isOutgoingMsg && authenticatedParticipantDisplayName){
       displayName = authenticatedParticipantDisplayName;
     }
+    if (!isOutgoingMsg) {
+      if (displayName) {
+        const upperName = displayName.toUpperCase().trim();
+        if (upperName === "BOT" || upperName === "SYSTEM_MESSAGE" || upperName === "SYSTEM") {
+          displayName = "FortiBOT";
+        } else {
+          const parts = displayName.trim().split(/\s+/);
+          displayName = parts[0] || "Agent";
+        }
+      } else {
+        displayName = "Agent";
+      }
+    }
     const transportDetails = this.props.messageDetails.transportDetails;
     const statusStringPrefix = "connect-chat-transport-status-";
 
@@ -231,9 +249,19 @@ export class ParticipantMessage extends PureComponent {
       default:
         transportStatusElement = <React.Fragment />;
     }
+    let logoElement = null;
+    if (!isOutgoingMsg) {
+      logoElement = (
+        <AvatarWrapper>
+          <img src={fortinetLogo} alt="Fortinet Logo" />
+        </AvatarWrapper>
+      );
+    }
+
     return (
       <React.Fragment>
-        <Header.Sender>
+        <Header.Sender style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          {logoElement}
           <FormattedMessage
               id={displayName || "DISPLAY_NAME_MISSING"}
               defaultMessage={displayName}
@@ -435,7 +463,10 @@ export class ParticipantMessage extends PureComponent {
       return <PlainTextMessage content={action} />
     }
 
-    if (contentType === ContentType.MESSAGE_CONTENT_TYPE.TEXT_MARKDOWN) {
+    const isMarkdown = contentType === ContentType.MESSAGE_CONTENT_TYPE.TEXT_MARKDOWN || 
+      (typeof content === "string" && content.includes("[") && content.includes("]") && content.includes("(") && content.includes(")"));
+
+    if (isMarkdown) {
       this.triggerCountMetric(CSM_CONSTANTS.RENDER_RICH_MESSAGE)
       return <RichMessageRenderer content={content} />
     }

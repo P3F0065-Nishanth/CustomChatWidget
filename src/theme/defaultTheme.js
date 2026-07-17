@@ -75,12 +75,12 @@ Object.keys(spacingValues).forEach(key => {
 // ---------
 
 const fonts = {
-  regular: `Arial, Helvetica, "sans-serif"`,
-  light: `Arial, Helvetica, "sans-serif"`,
-  medium: `Arial, Helvetica, "sans-serif"`,
-  thick: `Arial, Helvetica, "sans-serif"`,
-  bold: `Arial, Helvetica, "sans-serif"`,
-  heavy: `Arial, Helvetica, "sans-serif"`
+  regular: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`,
+  light: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`,
+  medium: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`,
+  thick: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`,
+  bold: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`,
+  heavy: `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
 }
 
 const fontsSize = {
@@ -110,14 +110,14 @@ const screen = {
 
 
 const color = {
-  primary: "#06adcb",
-  secondary: "#1166BB",
-  success: palette.auigreen,
+  primary: "#f70505",
+  secondary: "#d60000",
+  success: palette.green,
   warning: palette.mango,
   error: palette.red,
-  boxShadowColor: palette.alto,
-  borderColor: palette.dustyGray,
-  highlightColor: "#398ADA"
+  boxShadowColor: "rgba(247,5,5,0.20)",
+  borderColor: "rgba(247,5,5,0.15)",
+  highlightColor: "#f70505"
 }
 
 const globals = {
@@ -128,7 +128,7 @@ const globals = {
   textDisabledColor: palette.boulder,
   textSecondaryColor: palette.emperor,
   textTertiaryColor: palette.boulder,
-  radius: '2px',
+  radius: '18px',
   boxShadowFocus: `0 0 2px 0 ${palette.mango}`,
   baseBorder: `1px solid ${palette.alto}`,
   baseMargin: spacing.small,
@@ -284,11 +284,11 @@ button: {
   },
 
   secondary: {
-    borderColor: '#D0021B #D0021B #D0021B',
-    borderColorActive: '#D0021B #D0021B #D0021B',
-    bg: 'linear-gradient(#D0021B, #D0021B 80%, #e9021e)',
-    bgHover: 'linear-gradient(#e9021e,#D0021B)',
-    bgDisabled: 'linear-gradient(#D0021B, #D0021B 80%, #D0021B)',
+    borderColor: '#f70505 #f70505 #f70505',
+    borderColorActive: '#f70505 #f70505 #f70505',
+    bg: 'linear-gradient(#f70505, #f70505 80%, #f70505)',
+    bgHover: 'linear-gradient(#d60000,#f70505)',
+    bgDisabled: 'linear-gradient(#f70505, #f70505 80%, #f70505)',
     color: palette.white
   },
 
@@ -380,22 +380,23 @@ button: {
     disconnected: palette.lightGrayAlt,
     connecting: palette.blue,
     ended: palette.lightGrayAlt,
-    error: "#D0021B"
+    error: "#f70505"
   },
 
   chatTranscriptor: {
-    loading: color.primary,
-    outgoingMsgBg: palette.lightGreen,
-    incomingMsgBg: palette.whisper,
+    loading: "#f70505",
+    outgoingMsgBg: "#FFFFFF",
+    incomingMsgBg: "#FFEBEB",
     outgoingMsg: `
-      color: ${palette.secondaryBlack};
-      background: ${palette.lightGreen};
+      color: #222222;
+      background: #FFFFFF;
+      border: 1px solid #E5E5E5;
       font-family: "${fonts.regular}";
       `,
 
     incomingMsg: `
-      color: ${palette.secondaryBlack};
-      background: ${palette.whisper};
+      color: #2A0008;
+      background: #FFEBEB;
       font-family: "${fonts.regular}";
       `
   }

@@ -10,6 +10,8 @@ import ChatActionBar from "./ChatActionBar";
 import React, { Component } from "react";
 import {Text} from "connect-core";
 import styled from "styled-components";
+import fortinetLogo from "../../assets/images/fortinet-chatbubble-logo.png";
+import fortinetHeaderLogo from "../../assets/images/fortinet-chatheader-black.png";
 
 import renderHTML from 'react-render-html';
 
@@ -17,7 +19,27 @@ const ChatWrapper = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 115px; /* height of header */
+    bottom: 85px; /* height of composer area */
+    left: 0;
+    right: 0;
+    background-image: url(${fortinetHeaderLogo});
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 320px;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 10;
+  }
+
   @media (max-width:640px) {
     position: absolute;
     top: 0;
@@ -46,7 +68,9 @@ const ChatComposerWrapper = styled.div`
   padding: 0;
   display: flex;
   flex-direction: column;
-  height: 340px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
   @media (max-width:640px) {
     position: absolute;
     left: 0;
@@ -58,39 +82,93 @@ const ChatComposerWrapper = styled.div`
 `;
 
 const HeaderWrapper = styled.div`
-  background: var(--ac-widget-header-backgroundcolor, #3F5773);
-  text-align: center;
-  padding: 16px;
-  color: var(--ac-widget-header-textcolor, #fff);
-  border-radius: 3px;
+  background: #f70505;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  color: #FFFFFF;
+  border-radius: 0;
   flex-shrink: 0;
-`
+  box-shadow: 0 2px 6px rgba(180,0,0,0.18);
+  box-sizing: border-box;
+  width: 100%;
+`;
+
+const HeaderContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+`;
+
+const HeaderActionWrapper = styled.div`
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+`;
+
+const DownloadButton = styled.button`
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+`;
 
 const LogoBanner = styled.img`
   max-height: var(--ac-widget-logo-max-height, 61px);
   max-width: var(--ac-widget-logo-max-width, 99%);
 `;
 const WelcomeText  = styled(Text)`
-  padding-bottom: 10px;
+  margin: 0;
+  padding: 0;
 `
 
 
 const defaultHeaderConfig =  {
   isHTML: false,
-  render: (config) => {
+  render: (config, onDownloadTranscript) => {
     return (
       <HeaderWrapper>
-        {!!config.sourceUrl &&
-          <LogoBanner src={config.sourceUrl} alt={config.altText ? config.altText : 'Logo banner'} />
-        }
-        <WelcomeText type={'h2'}>
-          <FormattedMessage
-            id="header.headerText"
-            defaultMessage= "Hi there! "
-          />
-        </WelcomeText>
-        {/*TODO: translate below texts*/}
-        <Text type={'p'}>This is an example of how customers experience chat on your website</Text>
+        <HeaderContent>
+          <img src={fortinetHeaderLogo} alt="Fortinet Logo" style={{ height: '42px', marginBottom: '6px', objectFit: 'contain' }} />
+          <WelcomeText type={'h2'}>
+            <FormattedMessage
+              id="header.headerText"
+              defaultMessage= "Fortinet Chat Support"
+            />
+          </WelcomeText>
+        </HeaderContent>
+        {!!onDownloadTranscript && (
+          <HeaderActionWrapper>
+            <DownloadButton onClick={onDownloadTranscript} title="Download Chat Transcript">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Transcript</span>
+            </DownloadButton>
+          </HeaderActionWrapper>
+        )}
       </HeaderWrapper>
     )
   }
@@ -101,14 +179,14 @@ Header.defaultProps = {
   logoConfig: {}
 }
 
-function Header({ headerConfig, logoConfig }){
+function Header({ headerConfig, logoConfig, onDownloadTranscript }){
 
   const config = Object.assign({}, defaultHeaderConfig, headerConfig, logoConfig);
 
   if(config.isHTML){
     return renderHTML(config.render());
   }else{
-    return config.render(config);
+    return config.render(config, onDownloadTranscript);
   }
 }
 
@@ -189,13 +267,67 @@ export default class Chat extends Component {
 
   endChat() {
     this.props.chatSession.endChat();
-    this.props.onEnded();
   }
 
   closeChat() {
-    this.props.chatSession.closeChat();
-    this.props.onEnded();
+    if (this.state.contactStatus === CONTACT_STATUS.CONNECTED ||
+        this.state.contactStatus === CONTACT_STATUS.CONNECTING) {
+      this.props.chatSession.minimizeChat();
+    } else {
+      this.props.chatSession.closeChat();
+      this.props.onEnded();
+    }
   }
+
+  downloadTranscript = () => {
+    try {
+      const transcript = this.state.transcript || [];
+      const lines = [];
+      lines.push("=== CHAT TRANSCRIPT ===");
+      lines.push(`Date: ${new Date().toLocaleString()}`);
+      lines.push("=======================\n");
+
+      transcript.forEach(item => {
+        if (item.type === "MESSAGE" || item.type === "ATTACHMENT") {
+          let sender = item.displayName || "Unknown";
+          const upperSender = sender.toUpperCase().trim();
+          if (upperSender === "BOT" || upperSender === "SYSTEM_MESSAGE" || upperSender === "SYSTEM") {
+            sender = "FortiBOT";
+          } else if (item.transportDetails && item.transportDetails.direction === "Incoming") {
+            const parts = sender.trim().split(/\s+/);
+            sender = parts[0] || "Agent";
+          }
+
+          let timeStr = "";
+          if (item.transportDetails && item.transportDetails.sentTime) {
+            timeStr = ` [${new Date(item.transportDetails.sentTime * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}]`;
+          }
+
+          let text = "";
+          if (item.type === "ATTACHMENT") {
+            const name = item.Attachments && item.Attachments[0] ? item.Attachments[0].AttachmentName : (item.content ? item.content.name : "attachment");
+            text = `[Attachment: ${name}]`;
+          } else {
+            text = item.content.data;
+          }
+
+          lines.push(`${sender}${timeStr}: ${text}`);
+        }
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `chat_transcript_${Date.now()}.txt`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (e) {
+      console.error("Failed to download transcript", e);
+    }
+  }
+
 /*
   Note: For Mobile layout: divided into 3 sections
   1. Header - Positon: absolute; top: 0, left: 0, right: 0 - height is dynamic!
@@ -211,7 +343,13 @@ export default class Chat extends Component {
       <ChatWrapper data-testid="amazon-connect-chat-wrapper">
         {(this.state.contactStatus === CONTACT_STATUS.CONNECTED ||
           this.state.contactStatus === CONTACT_STATUS.CONNECTING || this.state.contactStatus === CONTACT_STATUS.ENDED) && 
-          <ParentHeaderWrapper className="header" ref={this.parentHeaderRef}><Header headerConfig={headerConfig} logoConfig={logoConfig}/></ParentHeaderWrapper>
+          <ParentHeaderWrapper className="header" ref={this.parentHeaderRef}>
+            <Header
+              headerConfig={headerConfig}
+              logoConfig={logoConfig}
+              onDownloadTranscript={this.downloadTranscript}
+            />
+          </ParentHeaderWrapper>
         }
         <ChatComposerWrapper  parentHeaderWrapperHeight={this.state.parentHeaderWrapperHeight}>
           <ChatTranscriptor

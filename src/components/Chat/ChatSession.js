@@ -205,6 +205,7 @@ class ChatSession {
     "outgoing-message": [],
     "chat-disconnected": [],
     "chat-closed": [],
+    "chat-minimized": [],
   };
 
   constructor(chatDetails, displayName, region, stage, customizationParams) {
@@ -241,6 +242,12 @@ class ChatSession {
 
   onChatClose(callback) {
     this.on("chat-closed", function (...rest) {
+      callback(...rest);
+    });
+  }
+
+  onChatMinimize(callback) {
+    this.on("chat-minimized", function (...rest) {
       callback(...rest);
     });
   }
@@ -286,11 +293,14 @@ class ChatSession {
     await this.client.disconnect();
     this._updateContactStatus(CONTACT_STATUS.DISCONNECTED);
     this._triggerEvent("chat-disconnected");
-    this._triggerEvent("chat-closed");
   }
 
   closeChat() {
     this._triggerEvent("chat-closed");
+  }
+
+  minimizeChat() {
+    this._triggerEvent("chat-minimized");
   }
 
   sendTypingEvent() {

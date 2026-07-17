@@ -4,8 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amazon Connect Chat Widget</title>
+
+  <style>
+    /* =====================================================
+       Amazon Connect Hosted Widget — Red & White Theme
+       These CSS custom properties are read directly by the
+       Amazon Connect widget at runtime.
+    ===================================================== */
+
+    :root {
+      /* Header */
+      --ac-widget-header-backgroundcolor:      #f50424;
+      --ac-widget-header-textcolor:            #FFFFFF;
+
+      /* Transcript / chat area background */
+      --ac-widget-transcript-backgroundcolor:  #FFFAFB;
+
+      /* Customer (outgoing) bubbles — red with white text */
+      --ac-widget-transcript-customer-bubble-color: #f50424;
+      --ac-widget-transcript-customer-textcolor:    #FFFFFF;
+
+      /* Agent (incoming) bubbles — soft blush pink with dark text */
+      --ac-widget-transcript-agent-bubble-color: #FFF0F2;
+      --ac-widget-transcript-agent-textcolor:    #2A0008;
+    }
+
+    /* -------------------------------------------------------
+       Extra CSS injected into the widget iframe after load
+       to handle border-radius on the whole widget container
+       and message bubbles (the widget reads these via :root)
+    ------------------------------------------------------- */
+    #amazon-connect-chat-widget {
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      box-shadow: 0 8px 32px rgba(192, 0, 26, 0.20),
+                  0 2px 8px rgba(0, 0, 0, 0.10) !important;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Amazon Connect Hosted Chat Widget -->
+  <!-- Allowed origin: http://localhost:5500 — add in Amazon Connect Console > Settings > Approved origins -->
   <script type="text/javascript">
     (function(w, d, x, id){
       s=d.createElement('script');
@@ -15,9 +55,112 @@
       d.getElementsByTagName('head')[0].appendChild(s);
       w[x] =  w[x] || function() { (w[x].ac = w[x].ac || []).push(arguments) };
     })(window, document, 'amazon_connect', 'effebe45-e0bb-49f5-a662-ab0b0df9c0fd');
-    amazon_connect('styles', { iconType: 'CHAT', openChat: { color: '#ffffff', backgroundColor: '#123456' }, closeChat: { color: '#ffffff', backgroundColor: '#123456'} });
+
+    amazon_connect('styles', {
+      iconType: 'CHAT',
+      openChat:  { color: '#ffffff', backgroundColor: '#C0001A' },
+      closeChat: { color: '#ffffff', backgroundColor: '#8B0012' }
+    });
+
     amazon_connect('snippetId', 'QVFJREFIaThPZ042Z2Vwd1EzbWNOOW9zZVBpdlltbFlYREFwbEVldGoySmJEcktXREFFdnZHUXRsWk1WSUdRMHNhenVjYkNkQUFBQWJqQnNCZ2txaGtpRzl3MEJCd2FnWHpCZEFnRUFNRmdHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNb2tOeEhJYVFySFVUcEdhckFnRVFnQ3ZCNHV2UVY0V3pEVmo1Vk5sVzlqOW42RHJpQkluZytpazlEL21vcENNMi9hbUoyRlhvbnVCd2pGYVk6OktwdEJ3cFJmK1RVUWMrU3REREpsaVhoamtjbmpQYVByWEE0cVB5K3g0M3J3cG8ybTZ3eXNmdmE4TGNvNzN6dGJxb3g0R2NIZ2Q3eXZleEE3akdIMm8wb2pVVi90VktzSW15MXo5QTd5bjFZZmJkM0NqVnZYSVR1a3ZlaTRyVmh3QjhGM3E1Lys4OW53ODkzbmtiTUdUUThibmxDSVFodz0=');
-    amazon_connect('supportedMessagingContentTypes', [ 'text/plain', 'text/markdown', 'application/vnd.amazonaws.connect.message.interactive', 'application/vnd.amazonaws.connect.message.interactive.response' ]);
+
+    amazon_connect('supportedMessagingContentTypes', [
+      'text/plain',
+      'text/markdown',
+      'application/vnd.amazonaws.connect.message.interactive',
+      'application/vnd.amazonaws.connect.message.interactive.response'
+    ]);
+
+    /*
+      Inject theme CSS into the widget's iframe after it loads.
+      The Amazon Connect widget renders inside an <iframe> — this
+      waits for it to appear and then injects our :root CSS variables
+      + border-radius rules directly into that iframe's document.
+    */
+    function injectWidgetTheme() {
+      const iframe = document.querySelector('iframe[title*="chat"], iframe[id*="chat"], iframe[src*="connect"]')
+                  || document.querySelector('iframe');
+      if (!iframe) return;
+
+      try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+        if (!iframeDoc) return;
+
+        const style = iframeDoc.createElement('style');
+        style.id = 'custom-red-theme';
+        style.textContent = `
+          :root {
+            --ac-widget-header-backgroundcolor:           #C0001A !important;
+            --ac-widget-header-textcolor:                 #FFFFFF !important;
+            --ac-widget-transcript-backgroundcolor:       #FFFAFB !important;
+            --ac-widget-transcript-customer-bubble-color: #C0001A !important;
+            --ac-widget-transcript-customer-textcolor:    #FFFFFF !important;
+            --ac-widget-transcript-agent-bubble-color:    #FFF0F2 !important;
+            --ac-widget-transcript-agent-textcolor:       #2A0008 !important;
+          }
+
+          /* Widget outer container rounded */
+          [class*="Widget"], [class*="widget-container"], [class*="ChatWidget"] {
+            border-radius: 18px !important;
+            overflow: hidden !important;
+            box-shadow: 0 8px 32px rgba(192,0,26,0.20) !important;
+          }
+
+          /* Header rounded top */
+          [class*="Header"], [class*="header"] {
+            background: linear-gradient(135deg, #C0001A 0%, #8B0012 100%) !important;
+            color: #FFFFFF !important;
+            border-radius: 18px 18px 0 0 !important;
+          }
+
+          /* Outgoing (customer) message bubbles */
+          [class*="outgoing"] [class*="Body"],
+          [class*="Outgoing"] [class*="Body"],
+          [class*="customer"] [class*="bubble"],
+          [class*="customer-bubble"] {
+            background: #C0001A !important;
+            color: #FFFFFF !important;
+            border-radius: 18px 18px 4px 18px !important;
+          }
+
+          /* Incoming (agent) message bubbles */
+          [class*="incoming"] [class*="Body"],
+          [class*="Incoming"] [class*="Body"],
+          [class*="agent"] [class*="bubble"],
+          [class*="agent-bubble"] {
+            background: #FFF0F2 !important;
+            color: #2A0008 !important;
+            border-radius: 18px 18px 18px 4px !important;
+          }
+
+          /* Send button red */
+          button[class*="send"], button[class*="Send"] {
+            background: #C0001A !important;
+            color: #FFFFFF !important;
+            border-radius: 50% !important;
+          }
+        `;
+
+        if (!iframeDoc.getElementById('custom-red-theme')) {
+          (iframeDoc.head || iframeDoc.documentElement).appendChild(style);
+          console.log('[CustomTheme] Red & white theme injected into widget iframe ✅');
+        }
+      } catch (e) {
+        // Cross-origin iframe — CSS variables on :root will still apply
+        console.log('[CustomTheme] Iframe injection blocked (cross-origin), CSS vars applied via :root');
+      }
+    }
+
+    // Poll until the widget iframe appears, then inject
+    const themeTimer = setInterval(function () {
+      const iframe = document.querySelector('iframe');
+      if (iframe) {
+        clearInterval(themeTimer);
+        setTimeout(injectWidgetTheme, 500);
+        setTimeout(injectWidgetTheme, 1500);
+        setTimeout(injectWidgetTheme, 3000);
+      }
+    }, 300);
   </script>
 
 </body>

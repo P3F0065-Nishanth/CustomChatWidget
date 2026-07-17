@@ -42,9 +42,26 @@ const ActionButton = styled(Button)`
   margin: ${props => props.theme.spacing.small};
   width: ${props => (props.col ? 100 / props.col - 7 + "%" : "")};
   font-size: var(--ac-widget-footer-button-fontsize, inherit);
-  color: var(--ac-widget-footer-button-textcolor, inherit);
-  border-color: var(--ac-widget-footer-button-bordercolor, inherit);
-  background: var(--ac-widget-footer-button-backgroundcolor, inherit);
+  
+  /* Curved shape */
+  border-radius: 24px !important;
+  
+  /* Light red theme styles */
+  background: #FFEBEB !important;
+  color: #f70505 !important;
+  border: 1.5px solid #f70505 !important;
+  font-weight: bold !important;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: #ffd6d6 !important;
+    color: #d60000 !important;
+    border-color: #d60000 !important;
+  }
+  
+  &:active {
+    transform: scale(0.97);
+  }
 `;
 
 function createMarkup(content) {
@@ -100,7 +117,7 @@ export default class ChatActionBar extends React.Component {
                 <React.Fragment>
                   <ActionButton
                     col="2"
-                    type="default"
+                    type="secondary"
                     onClick={onEndChat}
                   >
                     <span>
@@ -110,26 +127,38 @@ export default class ChatActionBar extends React.Component {
                       />
                     </span>
                   </ActionButton>
+                  <ActionButton
+                    col="2"
+                    type="secondary"
+                    onClick={onClose}
+                  >
+                    <span>
+                      <FormattedMessage
+                          id="Chat.Close"
+                          defaultMessage="Close chat"
+                      />
+                    </span>
+                  </ActionButton>
                 </React.Fragment>
               )}
 
-            {contactStatus === CONTACT_STATUS.ENDED &&
-              <React.Fragment>
-                <ActionButton
-                  col="2"
-                  type="default"
-                  onClick={onClose}
-                >
-                  <span>
-                    <FormattedMessage
-                        id="Chat.Close"
-                        defaultMessage="Close"
-                    />
-                  </span>
-                </ActionButton>
-              </React.Fragment>
-
-            }
+            {(contactStatus === CONTACT_STATUS.ENDED ||
+              contactStatus === CONTACT_STATUS.DISCONNECTED) && (
+                <React.Fragment>
+                  <ActionButton
+                    col="1"
+                    type="secondary"
+                    onClick={onClose}
+                  >
+                    <span>
+                      <FormattedMessage
+                          id="Chat.Close"
+                          defaultMessage="Close chat"
+                      />
+                    </span>
+                  </ActionButton>
+                </React.Fragment>
+              )}
           </ButtonWrapper>
         </Actions>
       </FooterWrapper>

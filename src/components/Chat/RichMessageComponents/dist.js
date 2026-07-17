@@ -4657,12 +4657,12 @@ var RICH_MESSAGE_ERROR$1 = 'RICH_MESSAGE_ERROR';function _taggedTemplateLiteral(
     }
   }));
 }var _templateObject$2, _templateObject2, _templateObject3, _templateObject4, _templateObject5, _templateObject6, _templateObject7, _templateObject8, _templateObject9, _templateObject10, _templateObject11, _templateObject12, _templateObject13, _templateObject14, _templateObject15, _templateObject16, _templateObject17, _templateObject18;
-var RichToolbarContainer = styled.div(_templateObject$2 || (_templateObject$2 = _taggedTemplateLiteral(["\n  height: 30px;\n  width: 100%;\n  background: #ffffff;\n\n  border-top: 1px solid rgba(196, 196, 196, 0.5);\n  border-bottom: 1px solid rgba(196, 196, 196, 0.5);\n"])));
+var RichToolbarContainer = styled.div(_templateObject$2 || (_templateObject$2 = _taggedTemplateLiteral(["\n  height: 36px;\n  width: 100%;\n  background: #ffffff;\n  display: flex;\n  align-items: center;\n  padding: 0 12px;\n  box-sizing: border-box;\n  border-top: 1px solid #f70505;\n  border-bottom: 1px solid #f70505;\n"])));
 var EditorContainer = styled.div(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["\n  position: relative;\n  max-height: 70px;\n  line-height: 1.5rem;\n  overflow: auto;\n  word-break: break-word;\n  padding: 10px;\n  padding-left: 0;\n  padding-right: 10px 44px 10px 0px;\n  resize: none;\n  margin-left: 10px;\n  min-height: 44px;\n  z-index: 2;\n  font-family: inherit;\n  border-left: 0;\n  border-right: 0;\n  padding-right: 45px;\n"])));
 var SendMessageButtonContainer = styled.div(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["\n  position: absolute;\n  padding: 10px 10px 0px 10px;\n  top: 0;\n  right: 0;\n  z-index: 2;\n"])));
 var RichToolbarFormattingContainer = styled.div(_templateObject4 || (_templateObject4 = _taggedTemplateLiteral(["\n  float: left;\n  height: 100%;\n  display: flex;\n  justify-content: space-evenly;\n"])));
 var RichToolbarAttachmentsContainer = styled.div(_templateObject5 || (_templateObject5 = _taggedTemplateLiteral(["\n  float: right;\n  height: 100%;\n"])));
-var AttachmentsIcon = styled.div(_templateObject6 || (_templateObject6 = _taggedTemplateLiteral(["\n  border: none;\n  background: none;\n\n  margin-left: 2px;\n  margin-right: 2px;\n  margin-top: 1px;\n  margin-bottom: 1px;\n\n  cursor: pointer;\n\n  &:hover {\n    background: #c4c4c4;\n  }\n\n  label {\n    cursor: pointer;\n  }\n\n  input {\n    display: none;\n  }\n"])));
+var AttachmentsIcon = styled.div(_templateObject6 || (_templateObject6 = _taggedTemplateLiteral(["\n  border: none;\n  background: transparent;\n  width: 28px;\n  height: 28px;\n  border-radius: 6px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin: 1px 2px;\n  cursor: pointer;\n  transition: all 0.2s ease;\n\n  label {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    cursor: pointer;\n    width: 100%;\n    height: 100%;\n  }\n\n  svg {\n    width: 16px;\n    height: 16px;\n    stroke: #444444 !important;\n    stroke-width: 2.5px;\n    fill: none !important;\n    transition: stroke 0.2s;\n  }\n\n  &:hover {\n    background: rgba(247, 5, 5, 0.04);\n    svg {\n      stroke: #f70505 !important;\n    }\n  }\n\n  input {\n    display: none;\n  }\n"])));
 var IconButton = styled.button(_templateObject7 || (_templateObject7 = _taggedTemplateLiteral(["\n  background-color: transparent;\n  border: 1px solid transparent;\n  position: relative;\n  padding: 0;\n  margin: 0;\n  height: 100%;\n  display: block !important;\n  height: 10px;\n  width: 10px;\n"])));
 var CloseIcon = styled.div(_templateObject8 || (_templateObject8 = _taggedTemplateLiteral(["\n  display: flex;\n  font-size: 0;\n  svg {\n    width: \"0.75rem\";\n    height: \"0.75rem\";\n  }\n"])));
 var AttachmentOuterContainer = styled.div(_templateObject9 || (_templateObject9 = _taggedTemplateLiteral(["\n  height: 46px;\n\n  border-bottom: 1px solid rgba(196, 196, 196, 0.5);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n"])));
@@ -4712,171 +4712,85 @@ function focusLastOrNextElement(currentIndex, delta) {
   var targetElement = document.getElementById("richToolbarButton_".concat(currentIndex + delta));
   targetElement.tabIndex = 0;
   targetElement.focus();
-}var _RICH_FORMAT_ICONS, _RICH_FORMAT_ICONS_SE;
-var RICH_FORMAT_ICONS = (_RICH_FORMAT_ICONS = {}, _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.BOLD, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#000000"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.ITALICS, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#000000"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4h-8z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.NUMBERED_LIST, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#000000"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.BULLETED_LIST, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#000000"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.HYPERLINK, /*#__PURE__*/React__default.createElement("svg", {
-  width: "16",
-  height: "16",
-  viewBox: "0 0 16 16",
-  fill: "none",
-  xmlns: "http://www.w3.org/2000/svg"
-}, /*#__PURE__*/React__default.createElement("path", {
-  fillRule: "evenodd",
-  clipRule: "evenodd",
-  d: "M2.26667 7.33333C2.26667 6.19333 3.19333 5.26667 4.33333 5.26667H7V4H4.33333C2.49333 4 1 5.49333 1 7.33333C1 9.17333 2.49333 10.6667 4.33333 10.6667H7V9.4H4.33333C3.19333 9.4 2.26667 8.47333 2.26667 7.33333ZM5 8H10.3333V6.66667H5V8ZM8.33333 4H11C12.84 4 14.3333 5.49333 14.3333 7.33333C14.3333 9.17333 12.84 10.6667 11 10.6667H8.33333V9.4H11C12.14 9.4 13.0667 8.47333 13.0667 7.33333C13.0667 6.19333 12.14 5.26667 11 5.26667H8.33333V4Z",
-  fill: "black",
-  fillOpacity: "0.8"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.EMOJIS, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  version: "1.0",
-  width: "20px",
-  height: "20px",
-  viewBox: "0 0 210.000000 225.000000",
-  preserveAspectRatio: "xMidYMid meet"
-}, /*#__PURE__*/React__default.createElement("g", {
-  transform: "translate(0.000000,210.000000) scale(0.090000,-0.090000)",
-  fill: "#000000",
-  stroke: "none"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M905 2184 c-388 -86 -708 -399 -807 -790 -20 -77 -23 -114 -22 -274 0 -167 3 -194 27 -283 104 -388 427 -694 817 -773 128 -25 375 -16 493 20 182 54 319 136 452 270 141 141 234 302 287 496 20 75 23 107 23 275 0 168 -3 200 -23 275 -53 194 -146 355 -287 496 -133 134 -270 215 -452 270 -78 24 -108 27 -263 30 -131 3 -192 0 -245 -12z m478 -148 c301 -89 537 -328 634 -643 25 -82 27 -101 27 -268 0 -167 -2 -186 -27 -268 -52 -168 -140 -311 -262 -426 -117 -109 -226 -173 -372 -218 -80 -24 -104 -27 -253 -27 -143 -1 -176 2 -243 22 -315 91 -556 330 -653 647 -26 84 -28 102 -28 270 0 168 2 186 28 270 94 308 337 555 629 640 101 29 148 34 292 30 115 -2 156 -8 228 -29z"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M746 1570 c-43 -13 -90 -49 -117 -88 -20 -29 -24 -48 -24 -107 0 -62 4 -77 28 -112 84 -122 265 -113 335 17 33 62 28 150 -11 207 -46 67 -142 105 -211 83z"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M1408 1571 c-89 -29 -140 -93 -146 -185 -3 -50 1 -69 20 -106 91 -170 350 -118 366 74 5 67 -10 114 -50 155 -55 56 -130 81 -190 62z"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M473 961 c20 -256 213 -495 461 -570 389 -118 783 137 846 547 7 40 9 80 6 88 -5 12 -99 14 -662 14 l-657 0 6 -79z m1153 -99 c-58 -164 -188 -293 -346 -343 -88 -28 -221 -28 -310 0 -158 50 -288 179 -346 343 l-13 38 514 0 514 0 -13 -38z"
-})))), _RICH_FORMAT_ICONS);
-var RICH_FORMAT_ICONS_SELECTED = (_RICH_FORMAT_ICONS_SE = {}, _defineProperty$1(_RICH_FORMAT_ICONS_SE, RICH_FORMATS.BOLD, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#ffffff"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS_SE, RICH_FORMATS.ITALICS, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#ffffff"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4h-8z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS_SE, RICH_FORMATS.NUMBERED_LIST, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#ffffff"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS_SE, RICH_FORMATS.BULLETED_LIST, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#ffffff"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS_SE, RICH_FORMATS.HYPERLINK, /*#__PURE__*/React__default.createElement("svg", {
-  width: "16",
-  height: "16",
-  viewBox: "0 0 16 16",
-  fill: "none",
-  xmlns: "http://www.w3.org/2000/svg"
-}, /*#__PURE__*/React__default.createElement("path", {
-  fillRule: "evenodd",
-  clipRule: "evenodd",
-  d: "M2.26667 7.33333C2.26667 6.19333 3.19333 5.26667 4.33333 5.26667H7V4H4.33333C2.49333 4 1 5.49333 1 7.33333C1 9.17333 2.49333 10.6667 4.33333 10.6667H7V9.4H4.33333C3.19333 9.4 2.26667 8.47333 2.26667 7.33333ZM5 8H10.3333V6.66667H5V8ZM8.33333 4H11C12.84 4 14.3333 5.49333 14.3333 7.33333C14.3333 9.17333 12.84 10.6667 11 10.6667H8.33333V9.4H11C12.14 9.4 13.0667 8.47333 13.0667 7.33333C13.0667 6.19333 12.14 5.26667 11 5.26667H8.33333V4Z",
-  fill: "white",
-  fillOpacity: "0.8"
-}))), _defineProperty$1(_RICH_FORMAT_ICONS_SE, RICH_FORMATS.EMOJIS, /*#__PURE__*/React__default.createElement("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  version: "1.0",
-  width: "20px",
-  height: "20px",
-  viewBox: "0 0 210.000000 225.000000",
-  preserveAspectRatio: "xMidYMid meet",
-  fill: "#ffffff"
-}, /*#__PURE__*/React__default.createElement("g", {
-  transform: "translate(0.000000,210.000000) scale(0.090000,-0.090000)",
-  fill: "#ffffff",
-  stroke: "none"
-}, /*#__PURE__*/React__default.createElement("path", {
-  d: "M905 2184 c-388 -86 -708 -399 -807 -790 -20 -77 -23 -114 -22 -274 0 -167 3 -194 27 -283 104 -388 427 -694 817 -773 128 -25 375 -16 493 20 182 54 319 136 452 270 141 141 234 302 287 496 20 75 23 107 23 275 0 168 -3 200 -23 275 -53 194 -146 355 -287 496 -133 134 -270 215 -452 270 -78 24 -108 27 -263 30 -131 3 -192 0 -245 -12z m478 -148 c301 -89 537 -328 634 -643 25 -82 27 -101 27 -268 0 -167 -2 -186 -27 -268 -52 -168 -140 -311 -262 -426 -117 -109 -226 -173 -372 -218 -80 -24 -104 -27 -253 -27 -143 -1 -176 2 -243 22 -315 91 -556 330 -653 647 -26 84 -28 102 -28 270 0 168 2 186 28 270 94 308 337 555 629 640 101 29 148 34 292 30 115 -2 156 -8 228 -29z"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M746 1570 c-43 -13 -90 -49 -117 -88 -20 -29 -24 -48 -24 -107 0 -62 4 -77 28 -112 84 -122 265 -113 335 17 33 62 28 150 -11 207 -46 67 -142 105 -211 83z"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M1408 1571 c-89 -29 -140 -93 -146 -185 -3 -50 1 -69 20 -106 91 -170 350 -118 366 74 5 67 -10 114 -50 155 -55 56 -130 81 -190 62z"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M473 961 c20 -256 213 -495 461 -570 389 -118 783 137 846 547 7 40 9 80 6 88 -5 12 -99 14 -662 14 l-657 0 6 -79z m1153 -99 c-58 -164 -188 -293 -346 -343 -88 -28 -221 -28 -310 0 -158 50 -288 179 -346 343 l-13 38 514 0 514 0 -13 -38z"
-})))), _RICH_FORMAT_ICONS_SE);
+}var _RICH_FORMAT_ICONS;
+var RICH_FORMAT_ICONS = (_RICH_FORMAT_ICONS = {}, 
+  _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.BOLD, /*#__PURE__*/React__default.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24"
+  }, /*#__PURE__*/React__default.createElement("path", {
+    d: "M14 12a4 4 0 0 0 0-8H6v8"
+  }), /*#__PURE__*/React__default.createElement("path", {
+    d: "M15 20a4 4 0 0 0 0-8H6v8h9Z"
+  }))), 
+  _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.ITALICS, /*#__PURE__*/React__default.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24"
+  }, /*#__PURE__*/React__default.createElement("line", {
+    x1: "19", y1: "4", x2: "10", y2: "4"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "14", y1: "20", x2: "5", y2: "20"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "15", y1: "4", x2: "9", y2: "20"
+  }))), 
+  _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.NUMBERED_LIST, /*#__PURE__*/React__default.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24"
+  }, /*#__PURE__*/React__default.createElement("line", {
+    x1: "10", y1: "6", x2: "21", y2: "6"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "10", y1: "12", x2: "21", y2: "12"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "10", y1: "18", x2: "21", y2: "18"
+  }), /*#__PURE__*/React__default.createElement("path", {
+    d: "M4 6h1v4"
+  }), /*#__PURE__*/React__default.createElement("path", {
+    d: "M4 10h2"
+  }), /*#__PURE__*/React__default.createElement("path", {
+    d: "M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"
+  }))), 
+  _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.BULLETED_LIST, /*#__PURE__*/React__default.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24"
+  }, /*#__PURE__*/React__default.createElement("line", {
+    x1: "8", y1: "6", x2: "21", y2: "6"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "8", y1: "12", x2: "21", y2: "12"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "8", y1: "18", x2: "21", y2: "18"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "3", y1: "6", x2: "3.01", y2: "6"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "3", y1: "12", x2: "3.01", y2: "12"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "3", y1: "18", x2: "3.01", y2: "18"
+  }))), 
+  _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.HYPERLINK, /*#__PURE__*/React__default.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24"
+  }, /*#__PURE__*/React__default.createElement("path", {
+    d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+  }), /*#__PURE__*/React__default.createElement("path", {
+    d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+  }))), 
+  _defineProperty$1(_RICH_FORMAT_ICONS, RICH_FORMATS.EMOJIS, /*#__PURE__*/React__default.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24"
+  }, /*#__PURE__*/React__default.createElement("circle", {
+    cx: "12", cy: "12", r: "10"
+  }), /*#__PURE__*/React__default.createElement("path", {
+    d: "M8 14s1.5 2 4 2 4-2 4-2"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "9", y1: "9", x2: "9.01", y2: "9"
+  }), /*#__PURE__*/React__default.createElement("line", {
+    x1: "15", y1: "9", x2: "15.01", y2: "9"
+  }))), 
+  _RICH_FORMAT_ICONS);
+var RICH_FORMAT_ICONS_SELECTED = RICH_FORMAT_ICONS;
 var ATTACHMENTS_ICON = /*#__PURE__*/React__default.createElement("svg", {
   xmlns: "http://www.w3.org/2000/svg",
-  height: "24px",
-  viewBox: "0 0 24 24",
-  width: "24px",
-  fill: "#000000"
+  viewBox: "0 0 24 24"
 }, /*#__PURE__*/React__default.createElement("path", {
-  d: "M0 0h24v24H0V0z",
-  fill: "none"
-}), /*#__PURE__*/React__default.createElement("path", {
-  d: "M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"
+  d: "m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"
 }));
 var CONFIRM_LINK_ICON = /*#__PURE__*/React__default.createElement("svg", {
   width: "10",
@@ -4992,10 +4906,14 @@ function SendMessageButton(_ref) {
 }function _slicedToArray(arr, i) {
   return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
 }var _templateObject;
-var RichToolbarButtonContainer = styled.div(_templateObject || (_templateObject = _taggedTemplateLiteral(["\n  border: none;\n  background: ", ";\n  margin-left: 2px;\n  margin-right: 2px;\n  margin-top: 1px;\n  margin-bottom: 1px;\n\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n\n  cursor: pointer;\n\n  &:hover {\n    background: ", ";\n  }\n"])), function (props) {
-  return props.active ? '#676767' : 'none';
+var RichToolbarButtonContainer = styled.div(_templateObject || (_templateObject = _taggedTemplateLiteral(["\n  border: none;\n  background: ", ";\n  margin-left: 3px;\n  margin-right: 3px;\n  margin-top: 1px;\n  margin-bottom: 1px;\n  width: 28px;\n  height: 28px;\n  border-radius: 6px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  transition: all 0.2s ease;\n\n  svg {\n    width: 16px;\n    height: 16px;\n    stroke: ", " !important;\n    stroke-width: 2.5px;\n    fill: none !important;\n    transition: stroke 0.2s;\n  }\n\n  svg path, svg line, svg circle, svg polygon {\n    stroke: ", " !important;\n    stroke-width: 2.5px;\n    fill: none !important;\n    transition: stroke 0.2s;\n  }\n\n  &:hover {\n    background: ", ";\n    svg, svg path, svg line, svg circle, svg polygon {\n      stroke: #f70505 !important;\n    }\n  }\n"])), function (props) {
+  return props.active ? 'rgba(247, 5, 5, 0.08)' : 'transparent';
 }, function (props) {
-  return props.active ? '#676767' : '#C4C4C4';
+  return props.active ? '#f70505' : '#444444';
+}, function (props) {
+  return props.active ? '#f70505' : '#444444';
+}, function (props) {
+  return props.active ? 'rgba(247, 5, 5, 0.12)' : 'rgba(247, 5, 5, 0.04)';
 });
 var RichToolbarButton = function RichToolbarButton(_ref) {
   var id = _ref.id,

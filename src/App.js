@@ -10,13 +10,12 @@ import ChatContainer from "./components/Chat/ChatContainer";
 import defaultTheme from './theme/defaultTheme';
 
 const Page = styled.div`
-  width: 300px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   font-family: var(--ac-widget-global-typeface, ${props => props.theme.fonts.regular});
-
-  margin: ${props => props.theme.spacing.base};
   border-collapse: collapse;
-  box-shadow: 0px 2px 3px ${props => props.theme.palette.alto};
-
   box-sizing: border-box;
 
   *, *:before, *:after {

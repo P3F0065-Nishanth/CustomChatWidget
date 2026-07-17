@@ -3,14 +3,27 @@ import styled from 'styled-components';
 import defaultTheme from '../../../theme/defaultTheme';
 import { KEYBOARD_KEY_CONSTANTS } from "connect-constants";
 
-const ACTIVE_COLOR = defaultTheme.palette.secondaryBlack;
-const INACTIVE_COLOR = defaultTheme.palette.whisper;
+const ACTIVE_COLOR = '#f70505';
+const INACTIVE_COLOR = '#CCCCCC';
 
 const SendButton = styled.div`
   cursor: ${props => props.isActive ? 'pointer' : 'default'};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: ${props => props.isActive ? 'rgba(247, 5, 5, 0.08)' : 'transparent'};
+  transition: all 0.2s ease;
 
   &>svg {
-    fill: ${props => props.isActive ? ACTIVE_COLOR : INACTIVE_COLOR};
+    stroke: ${props => props.isActive ? ACTIVE_COLOR : INACTIVE_COLOR};
+    transition: stroke 0.2s;
+  }
+
+  &:hover {
+    background: ${props => props.isActive ? 'rgba(247, 5, 5, 0.15)' : 'transparent'};
   }
 `;
 
@@ -36,7 +49,10 @@ function SendMessageButton({ isActive, sendMessage }) {
         }
       }}
       >
-      <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
     </SendButton>
   );
 };

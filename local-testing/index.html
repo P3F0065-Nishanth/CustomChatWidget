@@ -2,98 +2,230 @@
 <html>
 
 <head>
-    <title></title>
+    <title>Amazon Connect Chat</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
     <script src="amazon-connect-chat-interface.js"></script>
     <script src="backendEndpoints.js"></script>
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #fafafa;
+            background-image: linear-gradient(135deg, #f5f5f5 25%, transparent 25%), 
+                              linear-gradient(225deg, #f5f5f5 25%, transparent 25%), 
+                              linear-gradient(45deg, #f5f5f5 25%, transparent 25%), 
+                              linear-gradient(315deg, #f5f5f5 25%, #fafafa 25%);
+            background-position: 40px 0, 40px 0, 0 0, 0 0;
+            background-size: 80px 80px;
+            background-repeat: repeat;
+            min-height: 100vh;
+        }
+
+        /* ── Floating Chat Widget ── */
+        #section-chat {
+            position: fixed;
+            left: 25px;
+            bottom: 95px;
+            width: 440px;            /* widget width */
+            height: 680px;           /* widget height */
+            border-radius: 20px;     /* curved structure */
+            overflow: hidden;        /* clips all children to curve */
+            box-shadow:
+                0 12px 40px rgba(247, 5, 5, 0.22),
+                0 4px 12px rgba(0, 0, 0, 0.12);
+            background: #fff;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 9999;
+        }
+
+        #section-chat.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* root div must fill the full widget area */
+        #root {
+            width: 100%;
+            height: 100%;
+        }
+
+        #chat-toggle-btn {
+            position: fixed;
+            left: 25px;
+            bottom: 25px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f70505;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(247, 5, 5, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            z-index: 10000;
+            outline: none;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        #chat-toggle-btn:hover {
+            background: #d60000;
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(247, 5, 5, 0.45);
+        }
+
+        #chat-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Spinner spin animation */
+        #chat-toggle-btn.loading svg {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
 <body>
 
-    <div>
-        <section class="section-main" id="section-main" style="position: absolute; float: left; width: 50%;">
-            <header>
-                <h1>Amazon Connect - Custom Implementation of Customer Chat</h1>
-            </header>
+    <!-- Floating Chat Widget Container -->
+    <section id="section-chat">
+        <div id="root"></div>
+    </section>
 
-            <form name="contactDetails" id="contactDetails" style="padding-top: 30px">
-                <fieldset>
-                    <div>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <label for="firstName"
-                                            style="width: 128px; padding-right: 25px; padding-bottom: 10px;">Name:</label>
-                                    </td>
-                                    <td>
-                                        <input name="firstName" type="text" id="firstName" placeholder="First Name"
-                                            style="width:161px;">
-                                    </td>
-                                    <td style="padding-left: 10px;">
-                                        <input type="submit" style="padding-left: 10px;" class="submit" id="startChat"
-                                            value="Start Chat"></input>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </fieldset>
-            </form>
-        </section>
-        <section class="section-chat" id="section-chat" style="float: right; width: 50%; transition: opacity 1s; opacity: 0;">
-            <div id="root"></div>
-        </section>
-    </div>
+    <!-- Floating Action Bubble Button -->
+    <button id="chat-toggle-btn" title="Open Chat">
+        <img id="chat-bubble-img" src="../src/assets/images/fortinet-chatbubble-logo.png" alt="Chat" style="width: 100%; height: 100%; object-fit: cover;" />
+    </button>
+
     <script>
+        let chatSessionActive = false;
+        let widgetVisible = false;
+        let currentChatSession = null;
+
+        const toggleBtn = document.getElementById('chat-toggle-btn');
+        const chatSection = document.getElementById('section-chat');
+
         (function () {
             connect.ChatInterface.init({
-                containerId: 'root' // This is the id of the container where you want the widget to reside
-            });
-
-            document.getElementById('contactDetails').addEventListener('submit', function (e) {
-                e.preventDefault();
-
-                customerName = document.getElementById('firstName').value;
-                if (!customerName) {
-                    alert('you must enter a name & username');
-                    document.getElementById("contactDetails").reset();
-                } else {
-                    console.log("this is the first name:" + customerName);
-                    document.getElementById("contactDetails").reset();
-
-                    connect.ChatInterface.initiateChat({
-                        name: customerName,
-                        region,
-                        apiGatewayEndpoint,
-                        contactAttributes: JSON.stringify({
-                            "customerName": customerName
-                        }),
-                        featurePermissions: {
-                            "ATTACHMENTS": false,  // this is the override flag from user for attachments
-                        },
-                        supportedMessagingContentTypes: "text/plain,text/markdown", // enable rich messaging
-                        contactFlowId,
-                        instanceId
-                    },successHandler, failureHandler);
-                }
+                containerId: 'root'
             });
         })();
 
+        function updateBubbleIcon() {
+            if (widgetVisible) {
+                // Show Close icon
+                toggleBtn.innerHTML = `
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                `;
+            } else {
+                // Show Fortinet Chat Bubble Logo
+                toggleBtn.innerHTML = `
+                    <img id="chat-bubble-img" src="../src/assets/images/fortinet-chatbubble-logo.png" alt="Chat" style="width: 100%; height: 100%; object-fit: cover;" />
+                `;
+            }
+        }
+
+        function showWidget() {
+            chatSection.classList.add('open');
+            widgetVisible = true;
+            updateBubbleIcon();
+        }
+
+        function hideWidget() {
+            chatSection.classList.remove('open');
+            widgetVisible = false;
+            updateBubbleIcon();
+        }
+
+        function startNewChat() {
+            toggleBtn.classList.add('loading');
+            toggleBtn.innerHTML = `
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                  <line x1="12" y1="2" x2="12" y2="6"></line>
+                  <line x1="12" y1="18" x2="12" y2="22"></line>
+                  <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                  <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                  <line x1="2" y1="12" x2="6" y2="12"></line>
+                  <line x1="18" y1="12" x2="22" y2="12"></line>
+                  <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                  <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+                </svg>
+            `;
+
+            connect.ChatInterface.initiateChat({
+                name: "Customer",
+                region,
+                apiGatewayEndpoint,
+                contactAttributes: JSON.stringify({
+                    "customerName": "Customer"
+                }),
+                featurePermissions: {
+                    "ATTACHMENTS": true,
+                },
+                supportedMessagingContentTypes: "text/plain,text/markdown,application/vnd.amazonaws.connect.message.interactive,application/vnd.amazonaws.connect.message.interactive.response",
+                contactFlowId,
+                instanceId
+            }, successHandler, failureHandler);
+        }
+
         function successHandler(chatSession) {
             console.log("success!");
-            document.getElementById('section-chat').style.opacity = 1;
+            toggleBtn.classList.remove('loading');
+            chatSessionActive = true;
+            currentChatSession = chatSession;
+            showWidget();
 
-            chatSession.onChatDisconnected(function(data) {
-                document.getElementById('section-chat').style.opacity = 0;
+            chatSession.onChatMinimize(function(data) {
+                hideWidget();
+            });
+
+            chatSession.onChatClose(function(data) {
+                hideWidget();
+                chatSessionActive = false;
+                currentChatSession = null;
             });
         }
 
         function failureHandler(error) {
-            console.log("There was an error: ");
-            console.log(error);
+            console.log("There was an error: ", error);
+            toggleBtn.classList.remove('loading');
+            updateBubbleIcon();
+            alert("Failed to start chat session. Please verify backend endpoints.");
         }
-    </script>
 
+        toggleBtn.addEventListener('click', function() {
+            if (!chatSessionActive) {
+                startNewChat();
+            } else {
+                if (widgetVisible) {
+                    hideWidget();
+                } else {
+                    showWidget();
+                }
+            }
+        });
+    </script>
 </body>
+</html>
